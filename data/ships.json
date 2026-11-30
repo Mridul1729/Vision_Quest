@@ -1,0 +1,82 @@
+[
+  {
+    "ship_id": "SH001",
+    "name": "MV Ocean Star",
+    "size": "medium",
+    "status": "waiting",
+    "cargo_containers": 274,
+    "priority": "normal"
+  },
+  {
+    "ship_id": "SH002",
+    "name": "MV Kandla Pride",
+    "size": "large",
+    "status": "waiting",
+    "cargo_containers": 169,
+    "priority": "normal"
+  },
+  {
+    "ship_id": "SH003",
+    "name": "MV Blue Meridian",
+    "size": "large",
+    "status": "waiting",
+    "cargo_containers": 216,
+    "priority": "normal"
+  },
+  {
+    "ship_id": "SH004",
+    "name": "MV Gujarat Spirit",
+    "size": "large",
+    "status": "waiting",
+    "cargo_containers": 179,
+    "priority": "high"
+  },
+  {
+    "ship_id": "SH005",
+    "name": "MV Arabian Wave",
+    "size": "small",
+    "status": "docked",
+    "cargo_containers": 158,
+    "priority": "normal"
+  },
+  {
+    "ship_id": "SH006",
+    "name": "MV Sagar Rani",
+    "size": "medium",
+    "status": "docked",
+    "cargo_containers": 548,
+    "priority": "normal"
+  },
+  {
+    "ship_id": "SH007",
+    "name": "MV Coral Trader",
+    "size": "small",
+    "status": "approaching",
+    "cargo_containers": 212,
+    "priority": "high"
+  },
+  {
+    "ship_id": "SH008",
+    "name": "MV Indus Carrier",
+    "size": "medium",
+    "status": "approaching",
+    "cargo_containers": 180,
+    "priority": "high"
+  },
+  {
+    "ship_id": "SH009",
+    "name": "MV Monsoon Express",
+    "size": "small",
+    "status": "waiting",
+    "cargo_containers": 348,
+    "priority": "high"
+  },
+  {
+    "ship_id": "SH010",
+    "name": "MV Trident Sun",
+    "size": "large",
+    "status": "waiting",
+    "cargo_containers": 716,
+    "priority": "normal"
+  }
+]

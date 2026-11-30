@@ -1,0 +1,26 @@
+[
+  {
+    "warehouse_id": "W1",
+    "zone": "General",
+    "capacity_teu": 1250,
+    "used_teu": 526
+  },
+  {
+    "warehouse_id": "W2",
+    "zone": "Reefer",
+    "capacity_teu": 1250,
+    "used_teu": 777
+  },
+  {
+    "warehouse_id": "W3",
+    "zone": "Hazardous",
+    "capacity_teu": 1250,
+    "used_teu": 1084
+  },
+  {
+    "warehouse_id": "W4",
+    "zone": "Bulk",
+    "capacity_teu": 1250,
+    "used_teu": 803
+  }
+]

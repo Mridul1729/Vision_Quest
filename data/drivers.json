@@ -1,0 +1,50 @@
+[
+  {
+    "driver_id": "D1",
+    "name": "Ravi",
+    "status": "available",
+    "trips_today": 2
+  },
+  {
+    "driver_id": "D2",
+    "name": "Anil",
+    "status": "available",
+    "trips_today": 2
+  },
+  {
+    "driver_id": "D3",
+    "name": "Suresh",
+    "status": "available",
+    "trips_today": 0
+  },
+  {
+    "driver_id": "D4",
+    "name": "Mohan",
+    "status": "available",
+    "trips_today": 3
+  },
+  {
+    "driver_id": "D5",
+    "name": "Deepak",
+    "status": "available",
+    "trips_today": 3
+  },
+  {
+    "driver_id": "D6",
+    "name": "Imran",
+    "status": "available",
+    "trips_today": 2
+  },
+  {
+    "driver_id": "D7",
+    "name": "Karan",
+    "status": "on trip",
+    "trips_today": 3
+  },
+  {
+    "driver_id": "D8",
+    "name": "Vikram",
+    "status": "available",
+    "trips_today": 1
+  }
+]

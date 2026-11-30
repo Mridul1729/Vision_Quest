@@ -1,0 +1,47 @@
+PORTSYNC - HOW TO USE
+=====================
+
+WHAT YOU NEED
+- Python 3.9 or newer (check with:  python --version)
+- A modern browser. Use Chrome or Edge if you want to talk to the voice assistant.
+
+STEP 1 - UNZIP
+Unzip PortSync.zip and open a terminal / command prompt inside the PortSync folder.
+
+STEP 2 - INSTALL (one time)
+    pip install -r requirements.txt
+(On Mac/Linux you may need:  pip3 install -r requirements.txt)
+
+STEP 3 - RUN
+    python main.py
+(On Mac/Linux you may need:  python3 main.py)
+
+The first run takes a few extra seconds: it trains the AI models automatically
+(you will see "Mean Absolute Error ... models saved"). Later runs start instantly.
+
+STEP 4 - OPEN THE SITE
+Go to  http://127.0.0.1:5000  in your browser.
+To stop the server press Ctrl + C in the terminal.
+
+QUICK DEMO (2 minutes)
+1. Dashboard tab: look at port health, the flow strip and the AI cards.
+2. Click "Auto-allocate waiting ships", then "Advance cycle" a few times.
+3. Ships & Docks tab: click "Recommend" on a waiting ship, then "Apply".
+4. What-if AI tab: click "+2 waiting ships" and compare the predicted wait.
+5. Team Data tab: the teammates' JSON data with per-ship AI predictions.
+6. Click the round microphone button (bottom right) and say "status",
+   "advance", "recommend ship 3" or "what if 3 more ships".
+
+USING YOUR TEAM'S REAL DATA
+Put the team's JSON files (ships.json, berths.json, cranes.json, containers.json,
+vehicles.json, drivers.json, warehouses.json, dispatch.json) into the "data" folder.
+Sample files are included and are only created when a file is missing.
+
+IF SOMETHING GOES WRONG
+- "No module named ..."      -> run the install step again
+- Port already in use        -> run:  PORT=5001 python main.py   (Windows: set PORT=5001 then python main.py)
+- AI cards say unavailable   -> delete the "models" folder and run again (it retrains)
+- Microphone does not work   -> use Chrome/Edge, allow the microphone, or type commands instead
+- Page looks unstyled        -> the font needs internet; the layout still works offline
+
+See README.md for the full explanation of every part.

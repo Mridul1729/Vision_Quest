@@ -1,0 +1,32 @@
+[
+  {
+    "berth_id": "B1",
+    "size": "large",
+    "status": "occupied"
+  },
+  {
+    "berth_id": "B2",
+    "size": "large",
+    "status": "available"
+  },
+  {
+    "berth_id": "B3",
+    "size": "medium",
+    "status": "occupied"
+  },
+  {
+    "berth_id": "B4",
+    "size": "medium",
+    "status": "available"
+  },
+  {
+    "berth_id": "B5",
+    "size": "small",
+    "status": "available"
+  },
+  {
+    "berth_id": "B6",
+    "size": "small",
+    "status": "maintenance"
+  }
+]

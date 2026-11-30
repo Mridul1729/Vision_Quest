@@ -1,0 +1,62 @@
+[
+  {
+    "vehicle_id": "V1",
+    "type": "Terminal truck",
+    "status": "idle",
+    "fuel_percent": 45
+  },
+  {
+    "vehicle_id": "V2",
+    "type": "Terminal truck",
+    "status": "idle",
+    "fuel_percent": 39
+  },
+  {
+    "vehicle_id": "V3",
+    "type": "Terminal truck",
+    "status": "busy",
+    "fuel_percent": 91
+  },
+  {
+    "vehicle_id": "V4",
+    "type": "Terminal truck",
+    "status": "idle",
+    "fuel_percent": 84
+  },
+  {
+    "vehicle_id": "V5",
+    "type": "Terminal truck",
+    "status": "busy",
+    "fuel_percent": 41
+  },
+  {
+    "vehicle_id": "V6",
+    "type": "Rail wagon",
+    "status": "busy",
+    "fuel_percent": 88
+  },
+  {
+    "vehicle_id": "V7",
+    "type": "Rail wagon",
+    "status": "idle",
+    "fuel_percent": 75
+  },
+  {
+    "vehicle_id": "V8",
+    "type": "Rail wagon",
+    "status": "idle",
+    "fuel_percent": 63
+  },
+  {
+    "vehicle_id": "V9",
+    "type": "Reach stacker",
+    "status": "busy",
+    "fuel_percent": 55
+  },
+  {
+    "vehicle_id": "V10",
+    "type": "Reach stacker",
+    "status": "idle",
+    "fuel_percent": 65
+  }
+]

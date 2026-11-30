@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PortSync — Smart Digital Twin for a GOES Port</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='extra.css') }}">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="brand"><span class="brand-dot"></span>PortSync</div>
+    <div class="nav-pill">Smart Digital Twin · GOES Port <span id="liveDot">●</span></div>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">ONE PLATFORM. SMARTER PORTS.</p>
+        <h1>Every ship, crane and truck,<br><span>one live picture.</span></h1>
+        <p class="hero-copy">A live digital twin of the port, from ship arrival to rail or road dispatch. It recommends the best berth, crane, vehicle and driver, and uses AI to predict waiting times and flag unusual activity.</p>
+      </div>
+      <div class="hero-badge">
+        <strong>Port health</strong>
+        <small id="heroHealth">—</small>
+      </div>
+    </section>
+
+    <section class="search-panel toolbar-panel">
+      <div class="toolbar">
+        <button class="find-btn" id="btnAdvance" type="button">Advance cycle <span>→</span></button>
+        <button class="outline-btn" id="btnAuto" type="button">⚡ Auto-allocate waiting ships</button>
+        <label class="live-toggle"><input type="checkbox" id="liveToggle"> Live mode</label>
+        <button class="outline-btn" id="btnReset" type="button">Reset</button>
+        <span class="tick" id="tickLabel"></span>
+      </div>
+      <p id="toast" class="translation-note hidden"></p>
+    </section>
+
+    <div class="tabs" id="tabs">
+      <button class="tab-btn active" data-tab="dashboard">Dashboard</button>
+      <button class="tab-btn" data-tab="ships">Ships &amp; Docks</button>
+      <button class="tab-btn" data-tab="resources">Fleet &amp; Equipment</button>
+      <button class="tab-btn" data-tab="containers">Containers</button>
+      <button class="tab-btn" data-tab="warehouse">Warehouse &amp; Dispatch</button>
+      <button class="tab-btn" data-tab="alerts">Alerts &amp; Reports</button>
+      <button class="tab-btn" data-tab="whatif">What-if AI</button>
+      <button class="tab-btn" data-tab="team">Team Data</button>
+    </div>
+
+    <!-- DASHBOARD -->
+    <section class="panel" id="tab-dashboard">
+      <div class="kpi-grid" id="kpis"></div>
+      <h3 class="sec">Port flow</h3>
+      <div class="flow" id="flow"></div>
+      <h3 class="sec">AI assessment <small>(live port state → XGBoost + Isolation Forest)</small></h3>
+      <div class="doctor-grid" id="aiCards"></div>
+      <h3 class="sec">Berths</h3>
+      <div class="berth-grid" id="berthGrid"></div>
+    </section>
+
+    <!-- SHIPS -->
+    <section class="panel hidden" id="tab-ships">
+      <h3 class="sec">Ships <small>arrival tracking with priority, cargo load and ETA</small></h3>
+      <div class="tbl-wrap"><table class="tbl" id="shipTable"></table></div>
+    </section>
+
+    <!-- RESOURCES -->
+    <section class="panel hidden" id="tab-resources">
+      <h3 class="sec">Cranes</h3>
+      <div class="tbl-wrap"><table class="tbl" id="craneTable"></table></div>
+      <h3 class="sec">Vehicles</h3>
+      <div class="tbl-wrap"><table class="tbl" id="vehicleTable"></table></div>
+      <h3 class="sec">Drivers</h3>
+      <div class="tbl-wrap"><table class="tbl" id="driverTable"></table></div>
+    </section>
+
+    <!-- CONTAINERS -->
+    <section class="panel hidden" id="tab-containers">
+      <div class="field search-field">
+        <label>TRACK BY CONTAINER ID, BILL OF LADING OR SHIP</label>
+        <input id="containerSearch" type="text" placeholder="e.g. MSKU1234567 or BL004521">
+      </div>
+      <div class="board" id="board"></div>
+    </section>
+
+    <!-- WAREHOUSE -->
+    <section class="panel hidden" id="tab-warehouse">
+      <div id="whBox"></div>
+    </section>
+
+    <!-- ALERTS -->
+    <section class="panel hidden" id="tab-alerts">
+      <div class="two-col">
+        <div>
+          <h3 class="sec">Active alerts</h3>
+          <div id="alertList"></div>
+        </div>
+        <div>
+          <h3 class="sec">Event log <small>docking events &amp; gate passes</small></h3>
+          <div id="eventList"></div>
+        </div>
+      </div>
+      <h3 class="sec">Performance report</h3>
+      <div class="doctor-grid" id="reportCards"></div>
+    </section>
+
+    <!-- WHAT-IF -->
+    <section class="panel hidden" id="tab-whatif">
+      <div class="search-panel">
+        <div class="panel-title">
+          <div><span class="step">AI</span><h2>Test a "what if" scenario</h2></div>
+          <button class="outline-btn" id="loadLive" type="button">Load live values</button>
+        </div>
+        <form id="portForm" class="port-form">
+          <div class="field"><label>WAITING SHIPS</label><input id="waiting_ships" type="number" min="0" step="1" value="8" required></div>
+          <div class="field"><label>AVAILABLE BERTHS</label><input id="available_berths" type="number" min="0" step="1" value="3" required></div>
+          <div class="field"><label>ACTIVE CRANES</label><input id="active_cranes" type="number" min="0" step="1" value="6" required></div>
+          <div class="field"><label>CONTAINER COUNT</label><input id="container_count" type="number" min="0" step="50" value="3500" required></div>
+          <div class="field"><label>SHIP SIZE</label>
+            <select id="ship_size">
+              {% for size in ship_sizes %}<option value="{{ size }}">{{ size|capitalize }}</option>{% endfor %}
+            </select></div>
+          <div class="field"><label>PORT WORKLOAD (%)</label><input id="port_workload" type="number" min="0" max="100" step="0.1" value="75.5" required></div>
+          <button type="submit" class="find-btn">Run scenario <span>→</span></button>
+        </form>
+        <div class="chips">
+          <span class="chip-label">Quick scenarios:</span>
+          <button class="outline-btn sm" data-sc="ships+2" type="button">+2 waiting ships</button>
+          <button class="outline-btn sm" data-sc="crane-1" type="button">−1 crane</button>
+          <button class="outline-btn sm" data-sc="berth+1" type="button">+1 berth</button>
+          <button class="outline-btn sm" data-sc="load+10" type="button">+10% workload</button>
+        </div>
+        <p id="formError" class="translation-note error hidden"></p>
+      </div>
+      <div id="whatifResult" class="hidden">
+        <p id="compare" class="compare"></p>
+        <div class="doctor-grid" id="resultGrid"></div>
+      </div>
+    </section>
+    <!-- TEAM DATA -->
+    <section class="panel hidden" id="tab-team">
+      <div class="toolbar" style="margin-bottom:18px">
+        <p class="card-text" style="margin:0">Datasets loaded from <code>data/*.json</code> via the team's <code>data_loader.py</code>. Port features come from <code>api.py</code>; the AI uses the models from <code>app.py</code>.</p>
+        <button class="outline-btn" id="teamRefresh" type="button" style="margin-left:auto">Refresh</button>
+      </div>
+      <div id="teamNote" class="hidden"></div>
+      <h3 class="sec">Port features <small>calculated by api.py from the JSON data</small></h3>
+      <div class="kpi-grid" id="teamFeat"></div>
+      <h3 class="sec">AI assessment <small>XGBoost + Isolation Forest on these features</small></h3>
+      <div class="doctor-grid" id="teamAI"></div>
+      <h3 class="sec">Ships <small>predict waiting time or get a berth suggestion per ship</small></h3>
+      <div id="teamShips"></div>
+      <div id="teamTables"></div>
+    </section>
+  </main>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-card">
+      <button id="closeModal" class="close" type="button">×</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <footer>
+    <span>PortSync · Smart Digital Twin &amp; Intelligent Resource Platform (simulated data)</span>
+    <span>Flask + XGBoost + Isolation Forest</span>
+  </footer>
+
+  <!-- VOICE ASSISTANT -->
+  <button id="vaToggle" class="va-fab" type="button" title="Voice assistant">🎙</button>
+  <div id="vaPanel" class="va-panel hidden">
+    <div class="va-head"><b>Voice assistant</b><span id="vaState"></span>
+      <button id="vaClose" type="button" class="va-x">×</button></div>
+    <div id="vaLog" class="va-log"></div>
+    <div class="va-chips">
+      <button type="button" class="outline-btn sm" data-va="status">Status</button>
+      <button type="button" class="outline-btn sm" data-va="advance">Advance</button>
+      <button type="button" class="outline-btn sm" data-va="auto allocate">Auto allocate</button>
+      <button type="button" class="outline-btn sm" data-va="alerts">Alerts</button>
+      <button type="button" class="outline-btn sm" data-va="help">Help</button>
+    </div>
+    <form id="vaForm" class="va-form">
+      <button id="vaMic" type="button" class="va-mic" title="Speak">🎤</button>
+      <input id="vaInput" type="text" placeholder="Say or type a command…" autocomplete="off">
+      <button class="find-btn" type="submit" style="min-width:0;padding:12px 14px">Send</button>
+    </form>
+    <label class="live-toggle" style="margin-top:8px"><input type="checkbox" id="vaSpeak" checked> Speak replies</label>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+  <script src="{{ url_for('static', filename='team.js') }}"></script>
+  <script src="{{ url_for('static', filename='voice.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+[
+  {
+    "dispatch_id": "DSP001",
+    "container_id": "CNT0001",
+    "mode": "Rail",
+    "status": "departed"
+  },
+  {
+    "dispatch_id": "DSP002",
+    "container_id": "CNT0002",
+    "mode": "Road",
+    "status": "scheduled"
+  },
+  {
+    "dispatch_id": "DSP003",
+    "container_id": "CNT0003",
+    "mode": "Rail",
+    "status": "departed"
+  },
+  {
+    "dispatch_id": "DSP004",
+    "container_id": "CNT0004",
+    "mode": "Rail",
+    "status": "departed"
+  },
+  {
+    "dispatch_id": "DSP005",
+    "container_id": "CNT0005",
+    "mode": "Road",
+    "status": "scheduled"
+  },
+  {
+    "dispatch_id": "DSP006",
+    "container_id": "CNT0006",
+    "mode": "Road",
+    "status": "departed"
+  },
+  {
+    "dispatch_id": "DSP007",
+    "container_id": "CNT0007",
+    "mode": "Rail",
+    "status": "departed"
+  },
+  {
+    "dispatch_id": "DSP008",
+    "container_id": "CNT0008",
+    "mode": "Road",
+    "status": "departed"
+  },
+  {
+    "dispatch_id": "DSP009",
+    "container_id": "CNT0009",
+    "mode": "Rail",
+    "status": "scheduled"
+  },
+  {
+    "dispatch_id": "DSP010",
+    "container_id": "CNT0010",
+    "mode": "Rail",
+    "status": "scheduled"
+  },
+  {
+    "dispatch_id": "DSP011",
+    "container_id": "CNT0011",
+    "mode": "Road",
+    "status": "delivered"
+  },
+  {
+    "dispatch_id": "DSP012",
+    "container_id": "CNT0012",
+    "mode": "Rail",
+    "status": "scheduled"
+  }
+]
