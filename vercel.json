@@ -1,0 +1,10 @@
+{
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/app.py" }
+  ],
+  "functions": {
+    "app.py": {
+      "excludeFiles": "{__pycache__/**,.vscode/**,train_model.py,sim.py,make_sample_data.py,HOW_TO_USE.txt,README.md}"
+    }
+  }
+}
