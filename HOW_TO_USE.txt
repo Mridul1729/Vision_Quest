@@ -5,21 +5,18 @@ WHAT YOU NEED
 - Python 3.9 or newer (check with:  python --version)
 - A modern browser. Use Chrome or Edge if you want to talk to the voice assistant.
 
-STEP 1 - UNZIP
-Unzip PortSync.zip and open a terminal / command prompt inside the PortSync folder.
-
-STEP 2 - INSTALL (one time)
+STEP 1 - INSTALL (one time)
     pip install -r requirements.txt
 (On Mac/Linux you may need:  pip3 install -r requirements.txt)
 
-STEP 3 - RUN
+STEP 2 - RUN
     python main.py
 (On Mac/Linux you may need:  python3 main.py)
 
 The first run takes a few extra seconds: it trains the AI models automatically
 (you will see "Mean Absolute Error ... models saved"). Later runs start instantly.
 
-STEP 4 - OPEN THE SITE
+STEP 3 - OPEN THE SITE
 Go to  http://127.0.0.1:5000  in your browser.
 To stop the server press Ctrl + C in the terminal.
 
