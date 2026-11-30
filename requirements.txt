@@ -3,5 +3,5 @@ fastapi
 pydantic
 pandas
 joblib
-xgboost
+xgboost-cpu
 scikit-learn
